@@ -6,7 +6,7 @@
   "scripts": {
     "test": "npx playwright test",
     "test-headed": "npx playwright test --headed",
-    "testp3":"npx playwright test challenges/practice3.spec.ts"
+    "testp3":"npx playwright test challenges/practice3.spec.ts --headed"
   },
   "keywords": [],
   "author": "",

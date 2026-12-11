@@ -22,15 +22,42 @@ test("creating browser with context", async ({ browser }) => {
 
   await usernameInput.fill("rahulshettyacademy");
   await passwordInput.fill("Learning@830$3mK2");
-  
-  const allTittles = await cardTitles.allTextContents();
-  console.log(allTittles)
 
+  const allTittles = await cardTitles.allTextContents();
+  console.log(allTittles);
 });
 
-test.skip("default page playwright test", async ({ page }) => {
+test("default page playwright test", async ({ page }) => {
   await page.goto("https://www.google.com");
 
   const title = await page.title();
   expect(title).toEqual("Google");
+});
+
+test("Check element visibility", async ({ page }) => {
+  await page.goto("https://rahulshettyacademy.com/AutomationPractice/");
+
+  await expect(page.locator("#displayed-text")).toBeVisible();
+  await page.locator("#hide-textbox").click();
+  await expect(page.locator("#displayed-text")).toBeVisible();
+});
+
+test("Popup validations", async ({ page }) => {
+  await page.goto("https://rahulshettyacademy.com/AutomationPractice/");
+
+  
+  page.on("dialog", (dialog) => dialog.accept());
+  await page.locator("#confirmbtn").click();
+
+  page.on("dialog", (dialog) => dialog.dismiss());
+  await page.locator("#confirmbtn").click();
+});
+
+test.only("Hover over element", async ({ page }) => {
+  await page.goto("https://rahulshettyacademy.com/AutomationPractice/");
+
+  await page.locator("#mousehover").hover();
+
+  await expect(page.locator(".mouse-hover-content")).toBeVisible();
+
 });
