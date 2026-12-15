@@ -45,7 +45,6 @@ test("Check element visibility", async ({ page }) => {
 test("Popup validations", async ({ page }) => {
   await page.goto("https://rahulshettyacademy.com/AutomationPractice/");
 
-  
   page.on("dialog", (dialog) => dialog.accept());
   await page.locator("#confirmbtn").click();
 
@@ -53,11 +52,20 @@ test("Popup validations", async ({ page }) => {
   await page.locator("#confirmbtn").click();
 });
 
-test.only("Hover over element", async ({ page }) => {
+test("Hover over element", async ({ page }) => {
   await page.goto("https://rahulshettyacademy.com/AutomationPractice/");
 
   await page.locator("#mousehover").hover();
 
   await expect(page.locator(".mouse-hover-content")).toBeVisible();
+});
 
+test("Handling Iframes", async ({ page }) => {
+
+  await page.goto("https://rahulshettyacademy.com/AutomationPractice/");
+
+  const courseIframe = page.frameLocator("#courses-iframe");
+
+  await courseIframe?.locator('a[href="learning-path"]').visible().click();
+  await expect(courseIframe?.locator("h1")).toHaveText("LEARNING PATHS");
 });
